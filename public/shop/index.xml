@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Shop on My New Hugo Project</title>
+    <link>http://localhost:1313/shop/</link>
+    <description>Recent content in Shop on My New Hugo Project</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 27 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/shop/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Назва вашого крутого товару</title>
+      <link>http://localhost:1313/shop/item-1/</link>
+      <pubDate>Mon, 27 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/shop/item-1/</guid>
+      <description>&lt;p&gt;Тут буде опис вашого товару. Який він класний, які має характеристики і чому його варто купити.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ціна: 1500 грн&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://t.me/vash_bot_name&#34;&gt;🛒 Купити через Telegram-бота&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

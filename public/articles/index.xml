@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Articles on My New Hugo Project</title>
+    <link>http://localhost:1313/articles/</link>
+    <description>Recent content in Articles on My New Hugo Project</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 28 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/articles/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Тест Заголовок</title>
+      <link>http://localhost:1313/articles/text/</link>
+      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/articles/text/</guid>
+      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;http://localhost:1313/articles/text/1411581258_10174922_728521400535910_3082469165631254625_n.jpg&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Рагнарьок: апокаліпсис чи цикл життя і смерті?</title>
+      <link>http://localhost:1313/articles/ragnarok/</link>
+      <pubDate>Mon, 27 Apr 2026 19:23:00 +0300</pubDate>
+      <guid>http://localhost:1313/articles/ragnarok/</guid>
+      <description>&lt;p&gt;Слово Рагнарьок (Ragnarøk) в скандинавській традиції не просто означає кінець світу — воно є символом того, що навіть боги, навіть наймогутніші, не вічні. Цей мотив, зафіксований у «Старшій Едді» та «Молодшій Едді», відлунює в усій європейській традиції. На відміну від близькосхідних релігій, де «спочатку було слово» , міф проголошує «спочатку було діло». Для воїнів Півночі ці оповіді були не страшилками, а правдою: вони жили з усвідомленням того, що настане день, коли небо розколеться, земля затремтить, і боги вийдуть на останню битву.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

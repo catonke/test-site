@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://localhost:1313/articles/</loc>
+    <lastmod>2026-04-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/articles/text/</loc>
+    <lastmod>2026-04-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/articles/ragnarok/</loc>
+    <lastmod>2026-04-27T19:23:00+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/shop/item-1/</loc>
+    <lastmod>2026-04-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/news/in-memory-of-aeneas/</loc>
+  </url><url>
+    <loc>http://localhost:1313/news/</loc>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+  </url><url>
+    <loc>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</loc>
+  </url>
+</urlset>

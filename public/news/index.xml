@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>News on My New Hugo Project</title>
+    <link>http://localhost:1313/news/</link>
+    <description>Recent content in News on My New Hugo Project</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/news/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>In memory of Aeneas...</title>
+      <link>http://localhost:1313/news/in-memory-of-aeneas/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/news/in-memory-of-aeneas/</guid>
+      <description>&lt;p&gt;В січні 2026 року загинув 22-річний Тимофій Ануфрієв з позивним Еней. Син відомого одеського художника-концептуаліста Сергія Ануфрієва, він народився в Москві, а виріс в Одесі.До війни навчався на філософському факультеті в Санкт-Петербурзі. Після 24 лютого 2022 року залишив Росію і вступив до РДК. Брав участь у штурмах і бойових операціях, був нагороджений медаллю «За сприяння військовій розвідці України».Еней вважав, що «вибір є завжди», і зробив свій — продиктований честю. В строю!&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>гпопопопорпоо</title>
+      <link>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</guid>
+      <description>&lt;p&gt;опррпсрпсрпсрпспр&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

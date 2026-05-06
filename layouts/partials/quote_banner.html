@@ -1,0 +1,83 @@
+{{ if and .Params.quote_text .Params.banner_image }}
+<style>
+  /* Контейнер банера */
+  .dynamic-banner {
+    position: relative;
+    width: 100%;
+    min-height: 450px; /* Висота банера */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Беремо картинку з адмінки */
+    background-image: url('{{ .Params.banner_image }}'); 
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 40px;
+  }
+
+  /* Темне затемнення поверх фото, щоб білий текст добре читався */
+  .dynamic-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* 0.6 - це прозорість затемнення */
+    z-index: 1;
+  }
+
+  /* Контент поверх затемнення */
+  .banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  /* Верхня і нижня лінії */
+  .banner-divider {
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+    margin: 20px auto;
+    width: 80%;
+  }
+
+  /* Текст цитати */
+  .quote-text {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 2rem;
+    line-height: 1.4;
+    padding: 10px 0;
+  }
+
+  /* Іконка лапок */
+  .quote-icon {
+    font-family: 'Georgia', serif;
+    font-size: 3rem;
+    line-height: 0;
+    margin: 30px 0 20px 0;
+    opacity: 0.8;
+  }
+
+  /* Автор */
+  .quote-author {
+    font-family: sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+</style>
+
+<div class="dynamic-banner">
+  <div class="banner-content">
+    <hr class="banner-divider">
+    <div class="quote-text">{{ .Params.quote_text }}</div>
+    <hr class="banner-divider">
+    <div class="quote-icon">❞</div>
+    <div class="quote-author">{{ .Params.quote_author }}</div>
+  </div>
+</div>
+{{ end }}

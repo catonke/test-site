@@ -1,0 +1,247 @@
+{{ define "main" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .main-container {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0 120px;
+  box-sizing: border-box;
+}
+
+  .hero-banner {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  height: 700px;
+  
+  /* Додаємо фонове зображення */
+  background-image: url('/images/picsart_25-10-06_15-34-53-401.png'); /* Вкажи правильну назву свого файлу */
+  background-size: cover; /* Робить так, щоб фото заповнило весь блок без деформації */
+  background-position: center; /* Відцентровує зображення */
+  background-repeat: no-repeat; /* Забороняє дублювання картинки */
+  background-color: #222; /* Заглушка, поки вантажиться фото */
+
+  margin-bottom: 64px;
+  margin-top: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  color: #fff; /* Змінив колір тексту на білий, щоб його було видно на фото */
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  
+  /* Додатково: затемнення, щоб текст краще читався (за бажанням) */
+  /* box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.4); */
+}
+
+  .split-entry {
+    display: flex;
+    gap: 56px;
+    margin-bottom: 80px;
+    align-items: stretch;
+    padding-bottom: 80px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .split-entry:last-child {
+    border-bottom: none;
+  }
+
+  .entry-visual {
+    flex: 1.2;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Фото завжди заповнює блок повністю */
+  .entry-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Swiper теж на повну висоту */
+  .mySwiper {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+  }
+  .mySwiper .swiper-slide {
+    height: auto;
+  }
+  .mySwiper .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: #fff;
+    background: rgba(0,0,0,0.25);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    --swiper-navigation-size: 16px;
+  }
+  .swiper-button-next::after,
+  .swiper-button-prev::after { font-size: 14px; font-weight: 700; }
+
+  .mySwiper .swiper-pagination { bottom: 12px; }
+  .swiper-pagination-bullet { background: #fff; opacity: 0.6; }
+  .swiper-pagination-bullet-active { opacity: 1; }
+
+  .entry-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+    min-width: 0;
+  }
+
+  .entry-text h2 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: clamp(2rem, 3.5vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 18px 0;
+    color: #000;
+    letter-spacing: -0.5px;
+  }
+
+  .entry-text .label {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #777;
+    font-size: 0.78rem;
+    letter-spacing: 1.2px;
+    margin-bottom: 22px;
+  }
+
+  .entry-text p {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #222;
+    margin-bottom: 28px;
+    flex-grow: 1;
+  }
+
+  .read-more-link {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #000;
+    border-bottom: 2px solid #000;
+    padding-bottom: 1px;
+    align-self: flex-start;
+    transition: opacity 0.2s;
+  }
+  .read-more-link:hover { opacity: 0.5; }
+
+  @media (max-width: 860px) {
+    .main-container { padding: 0 20px; }
+    .split-entry {
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+    }
+    .entry-text h2 { font-size: 2.2rem; }
+    .entry-visual img,
+    .mySwiper { min-height: 220px; }
+  }
+</style>
+
+<div class="hero-banner"></div>
+
+<div class="main-container">
+
+  {{ range first 1 (where .Site.RegularPages "Section" "articles") }}
+  <div class="split-entry">
+    <div class="entry-visual">
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          
+          {{/* 1. ВИПРАВЛЯЄМО ЛОГІКУ КАРТИНКИ ЗЛІВА */}}
+          {{ $res := .Resources.GetMatch .Params.image }}
+          {{ if $res }}
+            <div class="swiper-slide"><img src="{{ $res.RelPermalink }}" alt="{{ .Title }}"></div>
+          {{ else if .Params.image }}
+            <div class="swiper-slide"><img src="{{ .Params.image | relURL }}" alt="{{ .Title }}"></div>
+          {{ else }}
+            <div class="swiper-slide"><img src="https://via.placeholder.com/800x600?text=No+Image" alt=""></div>
+          {{ end }}
+
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+    
+    <div class="entry-text">
+      <h2>{{ .Title }}</h2>
+      <div class="label">
+        {{ if .Params.author }}
+          {{ .Params.author }}
+        {{ else }}
+          SonnenradCvlt
+        {{ end }}
+      </div>
+      
+      {{/* 2. ВИПРАВЛЯЄМО ТЕКСТ СПРАВА (додаємо plainify) */}}
+      <p>{{ .Summary | plainify | truncate 350 }}</p>
+      
+      <a href="{{ .RelPermalink }}" class="read-more-link">Читати далі...</a>
+    </div>
+  </div>
+  {{ end }}
+
+  {{ range first 2 (where .Site.RegularPages "Section" "news") }}
+  <div class="split-entry">
+    <div class="entry-visual">
+      {{ if .Params.image }}
+        <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}">
+      {{ else }}
+        <img src="https://via.placeholder.com/800x600?text={{ .Title }}" alt="{{ .Title }}">
+      {{ end }}
+    </div>
+    <div class="entry-text">
+      <h2>{{ .Title }}</h2>
+      <div class="label">{{ if .Params.label }}{{ .Params.label }}{{ else }}Оновлення{{ end }}</div>
+      {{ .Content }}
+    </div>
+  </div>
+  {{ end }}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  new Swiper(".mySwiper", {
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev"
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true
+    },
+    loop: true
+  });
+</script>
+{{ end }}

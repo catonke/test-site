@@ -1,0 +1,107 @@
+local_backend: true
+backend:
+  name: git-gateway
+  branch: main
+media_folder: "static/images"
+public_folder: "/images"
+
+collections:
+  # 1. Блок новин
+  - name: "news"
+    label: "Блок новин"
+    files:
+      - label: "Гпопопопорпоо"
+        name: "news_1"
+        file: "content/news/гпопопопорпоо.md"
+        extension: "md"
+        fields:
+          - {label: "Заголовок", name: "title", widget: "string"}
+          - {label: "Лейбл (надзаголовок)", name: "label", widget: "string", required: false}
+          - {label: "Зображення", name: "image", widget: "image", required: false, media_folder: "/static/images/news", public_folder: "/images/news"}
+          - {label: "Текст кнопки", name: "button_text", widget: "string", required: false, default: "Читати далі..."}
+          - {label: "Посилання для кнопки", name: "button_link", widget: "string", required: false}
+          - {label: "Текст", name: "body", widget: "markdown"}
+      
+      - label: "In memory of Aeneas..."
+        name: "news_2"
+        file: "content/news/in-memory-of-aeneas.md"
+        extension: "md"
+        fields:
+          - {label: "Заголовок", name: "title", widget: "string"}
+          - {label: "Лейбл (надзаголовок)", name: "label", widget: "string", required: false}
+          - {label: "Зображення", name: "image", widget: "image", required: false, media_folder: "/static/images/news", public_folder: "/images/news"}
+          - {label: "Текст кнопки", name: "button_text", widget: "string", required: false, default: "Читати далі..."}
+          - {label: "Посилання для кнопки", name: "button_link", widget: "string", required: false}
+          - {label: "Текст", name: "body", widget: "markdown"}
+
+  # 2. Статті
+  - name: "articles"
+    label: "Статті"
+    files:
+      - label: "Рагнарьок"
+        name: "ragnarok"
+        file: "content/articles/ragnarok/index.md"
+        extension: "md"
+        media_folder: "/static/images/articles/ragnarok"
+        public_folder: "/images/articles/ragnarok"
+        fields:
+          - {label: "Заголовок", name: "title", widget: "string"}
+          - {label: "Автор", name: "author", widget: "string", required: false}
+          - {label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
+          - {label: "Обкладинка (для списку)", name: "image", widget: "image", required: false}
+          - {label: "Підзаголовок (Лейбл)", name: "subtitle", widget: "string", required: false, default: "В строю!"}
+          - {label: "Фото банера", name: "banner_image", widget: "image", required: false, media_folder: "/static/images/banners", public_folder: "/images/banners"}
+          - {label: "Текст цитати", name: "quote_text", widget: "text", required: false}
+          - {label: "Автор цитати", name: "quote_author", widget: "string", required: false}
+          - {label: "Текст", name: "body", widget: "markdown"}
+      
+      - label: "Тест"
+        name: "text"
+        file: "content/articles/text/index.md"
+        extension: "md"
+        media_folder: "/static/images/articles/text"
+        public_folder: "/images/articles/text"
+        fields:
+          - {label: "Заголовок", name: "title", widget: "string"}
+          - {label: "Автор", name: "author", widget: "string", required: false}
+          - {label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
+          - {label: "Обкладинка (для списку)", name: "image", widget: "image", required: false}
+          - {label: "Підзаголовок (Лейбл)", name: "subtitle", widget: "string", required: false, default: "В строю!"}
+          - {label: "Фото банера", name: "banner_image", widget: "image", required: false, media_folder: "/static/images/banners", public_folder: "/images/banners"}
+          - {label: "Текст цитати", name: "quote_text", widget: "text", required: false}
+          - {label: "Автор цитати", name: "quote_author", widget: "string", required: false}
+          - {label: "Текст", name: "body", widget: "markdown"}
+
+  # 3. Банери сторінок
+  - name: "pages"
+    label: "Банери сторінок"
+    files:
+      - label: "Сторінка 'Статті'"
+        name: "articles_index"
+        file: "content/articles/_index.md"
+        fields:
+          - {label: "Заголовок сторінки", name: "title", widget: "string"}
+          - {
+              label: "Фото банера", 
+              name: "banner_image", 
+              widget: "image",
+              media_folder: "/static/images/banners",
+              public_folder: "/images/banners"
+            }
+          - {label: "Текст цитати", name: "quote_text", widget: "text"}
+          - {label: "Автор цитати", name: "quote_author", widget: "string"}
+          
+      - label: "Сторінка 'Підтримка'"
+        name: "support_page"
+        file: "content/support.md"
+        fields:
+          - {label: "Заголовок сторінки", name: "title", widget: "string"}
+          - {
+              label: "Фото банера", 
+              name: "banner_image", 
+              widget: "image",
+              media_folder: "/static/images/banners",
+              public_folder: "/images/banners"
+            }
+          - {label: "Текст цитати", name: "quote_text", widget: "text"}
+          - {label: "Автор цитати", name: "quote_author", widget: "string"}

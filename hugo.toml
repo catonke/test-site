@@ -1,0 +1,45 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'My New Hugo Project'
+theme = "PaperMod"
+
+buildFuture = true
+
+[menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "Головна"
+    url = "/"
+    weight = 10
+
+  [[menu.main]]
+    identifier = "articles"
+    name = "Статті"
+    url = "/articles/"
+    weight = 20
+
+  [[menu.main]]
+    identifier = "shop"
+    name = "Магазин"
+    url = "/shop/"
+    weight = 30
+
+  [[menu.main]]
+    identifier = "support"
+    name = "Підтримка"
+    url = "/support.html"
+    weight = 40
+
+  [[menu.main]]
+    identifier = "join"
+    name = "Приєднайся"
+    url = "/join.html"
+    weight = 50
+
+[params]
+  # Встановлюємо світлу тему за замовчуванням
+  defaultTheme = "light"
+  # Вимикаємо кнопку перемикання (місяць/сонце) у меню
+  disableThemeToggle = true
+  [params.label]
+    text = "SonnenradCvlt" # Змінюємо тут (це і є текст зліва у меню)

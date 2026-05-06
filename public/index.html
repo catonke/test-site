@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="light">
+
+<head>
+	<meta name="generator" content="Hugo 0.160.1"><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>My New Hugo Project</title>
+
+<meta name="description" content="">
+<meta name="author" content="">
+<link rel="canonical" href="http://localhost:1313/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc2d7fdfb0e2b07d7cbecc1827f64c3b26e7a2cda85ce6b54cdbb4f255d96608.css" integrity="sha256-/C1/37DisH18vswYJ/ZMOybnos2oXOa1TNu08lXZZgg=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="SonnenradCvlt (Alt + H)">SonnenradCvlt</a>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/" title="Головна">
+                    <span class="active">Головна</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/articles/" title="Статті">
+                    <span>Статті</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/shop/" title="Магазин">
+                    <span>Магазин</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/support.html" title="Підтримка">
+                    <span>Підтримка</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/join.html" title="Приєднайся">
+                    <span>Приєднайся</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .main-container {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0 120px;
+  box-sizing: border-box;
+}
+
+  .hero-banner {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  height: 700px;
+  
+   
+  background-image: url('/images/picsart_25-10-06_15-34-53-401.png');  
+  background-size: cover;  
+  background-position: center;  
+  background-repeat: no-repeat;  
+  background-color: #222;  
+
+  margin-bottom: 64px;
+  margin-top: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  color: #fff;  
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  
+   
+   
+}
+
+  .split-entry {
+    display: flex;
+    gap: 56px;
+    margin-bottom: 80px;
+    align-items: stretch;
+    padding-bottom: 80px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .split-entry:last-child {
+    border-bottom: none;
+  }
+
+  .entry-visual {
+    flex: 1.2;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+   
+  .entry-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+   
+  .mySwiper {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+  }
+  .mySwiper .swiper-slide {
+    height: auto;
+  }
+  .mySwiper .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: #fff;
+    background: rgba(0,0,0,0.25);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    --swiper-navigation-size: 16px;
+  }
+  .swiper-button-next::after,
+  .swiper-button-prev::after { font-size: 14px; font-weight: 700; }
+
+  .mySwiper .swiper-pagination { bottom: 12px; }
+  .swiper-pagination-bullet { background: #fff; opacity: 0.6; }
+  .swiper-pagination-bullet-active { opacity: 1; }
+
+  .entry-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+    min-width: 0;
+  }
+
+  .entry-text h2 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: clamp(2rem, 3.5vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 18px 0;
+    color: #000;
+    letter-spacing: -0.5px;
+  }
+
+  .entry-text .label {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #777;
+    font-size: 0.78rem;
+    letter-spacing: 1.2px;
+    margin-bottom: 22px;
+  }
+
+  .entry-text p {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #222;
+    margin-bottom: 28px;
+    flex-grow: 1;
+  }
+
+  .read-more-link {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #000;
+    border-bottom: 2px solid #000;
+    padding-bottom: 1px;
+    align-self: flex-start;
+    transition: opacity 0.2s;
+  }
+  .read-more-link:hover { opacity: 0.5; }
+
+  @media (max-width: 860px) {
+    .main-container { padding: 0 20px; }
+    .split-entry {
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+    }
+    .entry-text h2 { font-size: 2.2rem; }
+    .entry-visual img,
+    .mySwiper { min-height: 220px; }
+  }
+</style>
+
+<div class="hero-banner"></div>
+
+<div class="main-container">
+
+  
+  <div class="split-entry">
+    <div class="entry-visual">
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          
+          
+          
+          
+            <div class="swiper-slide"><img src="/articles/text/0fb6ba70-0450-414b-bf4e-18efc2db1128_w1200_h630.jpg" alt="Тест Заголовок"></div>
+          
+
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+    
+    <div class="entry-text">
+      <h2>Тест Заголовок</h2>
+      <div class="label">
+        
+          Автор
+        
+      </div>
+      
+      
+      <p>
+</p>
+      
+      <a href="/articles/text/" class="read-more-link">Читати далі...</a>
+    </div>
+  </div>
+  
+
+  
+  <div class="split-entry">
+    <div class="entry-visual">
+      
+        <img src="/images/news/1682940228-233.webp" alt="In memory of Aeneas...">
+      
+    </div>
+    <div class="entry-text">
+      <h2>In memory of Aeneas...</h2>
+      <div class="label">В строю!</div>
+      <p>В січні 2026 року загинув 22-річний Тимофій Ануфрієв з позивним Еней. Син відомого одеського художника-концептуаліста Сергія Ануфрієва, він народився в Москві, а виріс в Одесі.До війни навчався на філософському факультеті в Санкт-Петербурзі. Після 24 лютого 2022 року залишив Росію і вступив до РДК. Брав участь у штурмах і бойових операціях, був нагороджений медаллю «За сприяння військовій розвідці України».Еней вважав, що «вибір є завжди», і зробив свій — продиктований честю. В строю!</p>
+
+    </div>
+  </div>
+  
+  <div class="split-entry">
+    <div class="entry-visual">
+      
+        <img src="https://img.tsn.ua/cached/901/tsn-1284f5ef/thumbs/1200x630/d9/2a/75f9d8a8daa4ef9edcb70c02195f2ad9.jpg" alt="гпопопопорпоо">
+      
+    </div>
+    <div class="entry-text">
+      <h2>гпопопопорпоо</h2>
+      <div class="label">оплоиол</div>
+      <p>опррпсрпсрпсрпспр</p>
+
+    </div>
+  </div>
+  
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  new Swiper(".mySwiper", {
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev"
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true
+    },
+    loop: true
+  });
+</script>
+
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">My New Hugo Project</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+</body>
+
+</html>

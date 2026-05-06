@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>My New Hugo Project</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content on My New Hugo Project</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 28 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Тест Заголовок</title>
+      <link>http://localhost:1313/articles/text/</link>
+      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/articles/text/</guid>
+      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;http://localhost:1313/articles/text/1411581258_10174922_728521400535910_3082469165631254625_n.jpg&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Рагнарьок: апокаліпсис чи цикл життя і смерті?</title>
+      <link>http://localhost:1313/articles/ragnarok/</link>
+      <pubDate>Mon, 27 Apr 2026 19:23:00 +0300</pubDate>
+      <guid>http://localhost:1313/articles/ragnarok/</guid>
+      <description>&lt;p&gt;Слово Рагнарьок (Ragnarøk) в скандинавській традиції не просто означає кінець світу — воно є символом того, що навіть боги, навіть наймогутніші, не вічні. Цей мотив, зафіксований у «Старшій Едді» та «Молодшій Едді», відлунює в усій європейській традиції. На відміну від близькосхідних релігій, де «спочатку було слово» , міф проголошує «спочатку було діло». Для воїнів Півночі ці оповіді були не страшилками, а правдою: вони жили з усвідомленням того, що настане день, коли небо розколеться, земля затремтить, і боги вийдуть на останню битву.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Join</title>
+      <link>http://localhost:1313/join/</link>
+      <pubDate>Mon, 27 Apr 2026 17:04:39 +0300</pubDate>
+      <guid>http://localhost:1313/join/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Support</title>
+      <link>http://localhost:1313/support/</link>
+      <pubDate>Mon, 27 Apr 2026 17:04:34 +0300</pubDate>
+      <guid>http://localhost:1313/support/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Назва вашого крутого товару</title>
+      <link>http://localhost:1313/shop/item-1/</link>
+      <pubDate>Mon, 27 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/shop/item-1/</guid>
+      <description>&lt;p&gt;Тут буде опис вашого товару. Який він класний, які має характеристики і чому його варто купити.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ціна: 1500 грн&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://t.me/vash_bot_name&#34;&gt;🛒 Купити через Telegram-бота&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>In memory of Aeneas...</title>
+      <link>http://localhost:1313/news/in-memory-of-aeneas/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/news/in-memory-of-aeneas/</guid>
+      <description>&lt;p&gt;В січні 2026 року загинув 22-річний Тимофій Ануфрієв з позивним Еней. Син відомого одеського художника-концептуаліста Сергія Ануфрієва, він народився в Москві, а виріс в Одесі.До війни навчався на філософському факультеті в Санкт-Петербурзі. Після 24 лютого 2022 року залишив Росію і вступив до РДК. Брав участь у штурмах і бойових операціях, був нагороджений медаллю «За сприяння військовій розвідці України».Еней вважав, що «вибір є завжди», і зробив свій — продиктований честю. В строю!&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>гпопопопорпоо</title>
+      <link>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</guid>
+      <description>&lt;p&gt;опррпсрпсрпсрпспр&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
