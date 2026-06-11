@@ -6,58 +6,86 @@
     <description>Recent content on My New Hugo Project</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 28 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 21 May 2026 22:14:00 +0300</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Тест Заголовок</title>
-      <link>http://localhost:1313/articles/text/</link>
-      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/articles/text/</guid>
-      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;http://localhost:1313/articles/text/1411581258_10174922_728521400535910_3082469165631254625_n.jpg&#34;&gt;&lt;/p&gt;</description>
+      <title>ЗРИВ ГЕЙ-ПАРАДУ В ОДЕСІ</title>
+      <link>http://localhost:1313/news/zryv-pidarasiv/</link>
+      <pubDate>Thu, 21 May 2026 22:14:00 +0300</pubDate>
+      <guid>http://localhost:1313/news/zryv-pidarasiv/</guid>
+      <description>&lt;p&gt;ЗРИВ АКЦІЇ В ОДЕСІ! ЗонненрадКульт відвідав акцію проти законопроєкту №15150 та марш за сімейні цінності! Сутички біля Дюка та інтерв&amp;rsquo;ю у мітингуючих!&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Друге травня. Битва за Одесу</title>
+      <link>http://localhost:1313/posts/may-2-the-battle-for-odesa/</link>
+      <pubDate>Wed, 20 May 2026 17:42:00 +0300</pubDate>
+      <guid>http://localhost:1313/posts/may-2-the-battle-for-odesa/</guid>
+      <description>&lt;div class=&#34;split-block align-left&#34;&gt;
+  &lt;div class=&#34;split-img&#34;&gt;
+    &lt;img src=&#34;odesa.webp&#34; alt=&#34;Ілюстрація&#34;&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;split-text&#34;&gt;
+    &lt;strong&gt;2014 рік. Рік зламу. Революція Гідності, а після неї майже миттєве загарбання Криму Російською Федерацією з розгортанням подальшої кривавої війни на Донбасі. У цій статті, ми хочемо згадати передтечі, перебіг та наслідки подій другого травня 2014 року в Одесі відомі як «Битва за південь України» або «Битва за Одесу»&lt;/strong&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;передумови&#34;&gt;&lt;strong&gt;Передумови&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Одеса повсякчас відома радикальними контингентами різноманітних політичних рухів. Тому, в місті на час весни 2014 сконцентрувались дві основні сили: проукраїнські прихильники євромайдану та прихильники «русского мира» — антимайдану, які розклали наметове містечко на Куликовому полі — найбільшій площі в Одесі. Антимайданівський табір був досить різношорстним: триколори, серпи з молотом та імперські стяги.
+Напередодні сутичок, нещодавно призначений голова обласної державної адміністрації Володимир Немировський звернувся до антимайданівців з проханням згорнути намети, щоб провести парад дев&amp;rsquo;ятого травня. На що частина протестувальників погодилась, перемістившись до монументу 411 батареї, але більшість все одно лишилась на тому ж місці.
+Мусимо зазначити, що на цей момент вже було проголошено про початок антитерористичної операції на сході України, а Збройні сили вже боролись з російськими диверсійно-терористичними формуваннями у Слов&amp;rsquo;янську, Краматорську, Дружківці. Південь України, звісно, теж розглядувався як потенційна жертва сепаратистів.
+На державному рівні ситуація теж була хиткою. З кінця лютого походили передвиборчі кампанії кандидатів у Президенти. Водночас проводились і місцеві вибори місцевих голів міст та сільських рад. Тимчасові обов&amp;rsquo;язки мера в Одесі виконував Олег Бриндак.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Чотири благородні види смерті</title>
+      <link>http://localhost:1313/posts/four-noble-ways-of-death/</link>
+      <pubDate>Wed, 20 May 2026 16:25:00 +0300</pubDate>
+      <guid>http://localhost:1313/posts/four-noble-ways-of-death/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Сучасна західна людина не любить говорити про смерть. Якщо й говорить, то зазвичай намагається вдатись або до філософствування (про кінцевість буття та тому подібне), або до жалоби, або ж до хизування гидким&amp;hellip; — Зі статті АКС&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;http://localhost:1313/posts/four-noble-ways-of-death/smert-v-boiu.jpg&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;смерть-у-бою--шлях-героя&#34;&gt;&lt;strong&gt;Смерть у бою – шлях Героя.&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;У давніх індоєвропейських культурах бій не був просто актом виживання чи завоювання – це був своєрідний ритуал, де воїн стикався з власною смертністю, перетворюючи її на вічну славу. Від скандинавських саг до індійських епосів, смерть на полі бою вважалася найвищим проявом честі, бо вона відкидала страх перед невідомим і стверджувала індивідуальну міць над хаосом світу. Це не масовий героїзм, як іноді намагаються зобразити сучасні наративи, а глибоко особиста подія: воїн, що кинув виклик богам і ворогам, ставав частиною космічного порядку (хаосу), де тіло гине, але дух перемагає.
+Скандинавська «Старша Едда», зокрема поема «Вьольвспа», малює апокаліптичну картину Рагнарьоку – кінцевої битви, де навіть верховний бог Один іде на смерть проти вовка Фенріра, а Тор бореться з Мідгардсьормом, відступаючи лише на дев&amp;rsquo;ять кроків перед тим, як впасти. Тут слава не в перемозі, а в незламності.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Рагнарьок: апокаліпсис чи цикл життя і смерті?</title>
-      <link>http://localhost:1313/articles/ragnarok/</link>
+      <link>http://localhost:1313/posts/ragnarok/</link>
       <pubDate>Mon, 27 Apr 2026 19:23:00 +0300</pubDate>
-      <guid>http://localhost:1313/articles/ragnarok/</guid>
+      <guid>http://localhost:1313/posts/ragnarok/</guid>
       <description>&lt;p&gt;Слово Рагнарьок (Ragnarøk) в скандинавській традиції не просто означає кінець світу — воно є символом того, що навіть боги, навіть наймогутніші, не вічні. Цей мотив, зафіксований у «Старшій Едді» та «Молодшій Едді», відлунює в усій європейській традиції. На відміну від близькосхідних релігій, де «спочатку було слово» , міф проголошує «спочатку було діло». Для воїнів Півночі ці оповіді були не страшилками, а правдою: вони жили з усвідомленням того, що настане день, коли небо розколеться, земля затремтить, і боги вийдуть на останню битву.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Join</title>
+      <title>Приєднайся</title>
       <link>http://localhost:1313/join/</link>
       <pubDate>Mon, 27 Apr 2026 17:04:39 +0300</pubDate>
       <guid>http://localhost:1313/join/</guid>
       <description></description>
     </item>
     <item>
-      <title>Support</title>
+      <title>Підтримка</title>
       <link>http://localhost:1313/support/</link>
       <pubDate>Mon, 27 Apr 2026 17:04:34 +0300</pubDate>
       <guid>http://localhost:1313/support/</guid>
       <description></description>
     </item>
     <item>
-      <title>Назва вашого крутого товару</title>
-      <link>http://localhost:1313/shop/item-1/</link>
-      <pubDate>Mon, 27 Apr 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/shop/item-1/</guid>
-      <description>&lt;p&gt;Тут буде опис вашого товару. Який він класний, які має характеристики і чому його варто купити.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Ціна: 1500 грн&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://t.me/vash_bot_name&#34;&gt;🛒 Купити через Telegram-бота&lt;/a&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>In memory of Aeneas...</title>
       <link>http://localhost:1313/news/in-memory-of-aeneas/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 26 Mar 2026 22:12:00 +0200</pubDate>
       <guid>http://localhost:1313/news/in-memory-of-aeneas/</guid>
       <description>&lt;p&gt;В січні 2026 року загинув 22-річний Тимофій Ануфрієв з позивним Еней. Син відомого одеського художника-концептуаліста Сергія Ануфрієва, він народився в Москві, а виріс в Одесі.До війни навчався на філософському факультеті в Санкт-Петербурзі. Після 24 лютого 2022 року залишив Росію і вступив до РДК. Брав участь у штурмах і бойових операціях, був нагороджений медаллю «За сприяння військовій розвідці України».Еней вважав, що «вибір є завжди», і зробив свій — продиктований честю. В строю!&lt;/p&gt;</description>
     </item>
     <item>
-      <title>гпопопопорпоо</title>
+      <title>SonnenradCvlt Sacramentum I</title>
       <link>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 22 Mar 2026 22:08:00 +0200</pubDate>
       <guid>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</guid>
-      <description>&lt;p&gt;опррпсрпсрпсрпспр&lt;/p&gt;</description>
+      <description>&lt;p&gt;В день весіннього рівнодення відбулася перша містерія SonnenradCvlt Sacramentum.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Статті</title>
+      <link>http://localhost:1313/articles/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/articles/</guid>
+      <description></description>
     </item>
   </channel>
 </rss>

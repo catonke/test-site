@@ -5,100 +5,161 @@ backend:
 media_folder: "static/images"
 public_folder: "/images"
 
+slug:
+  encoding: "ascii"
+  clean_replacement: "-"
+  sanitize_replacement: "-"
+
 collections:
   # 1. Блок новин
   - name: "news"
     label: "Блок новин"
-    files:
-      - label: "Гпопопопорпоо"
-        name: "news_1"
-        file: "content/news/гпопопопорпоо.md"
-        extension: "md"
-        fields:
-          - {label: "Заголовок", name: "title", widget: "string"}
-          - {label: "Лейбл (надзаголовок)", name: "label", widget: "string", required: false}
-          - {label: "Зображення", name: "image", widget: "image", required: false, media_folder: "/static/images/news", public_folder: "/images/news"}
-          - {label: "Текст кнопки", name: "button_text", widget: "string", required: false, default: "Читати далі..."}
-          - {label: "Посилання для кнопки", name: "button_link", widget: "string", required: false}
-          - {label: "Текст", name: "body", widget: "markdown"}
-      
-      - label: "In memory of Aeneas..."
-        name: "news_2"
-        file: "content/news/in-memory-of-aeneas.md"
-        extension: "md"
-        fields:
-          - {label: "Заголовок", name: "title", widget: "string"}
-          - {label: "Лейбл (надзаголовок)", name: "label", widget: "string", required: false}
-          - {label: "Зображення", name: "image", widget: "image", required: false, media_folder: "/static/images/news", public_folder: "/images/news"}
-          - {label: "Текст кнопки", name: "button_text", widget: "string", required: false, default: "Читати далі..."}
-          - {label: "Посилання для кнопки", name: "button_link", widget: "string", required: false}
-          - {label: "Текст", name: "body", widget: "markdown"}
+    folder: "content/news"
+    create: true
+    slug: "{{url_path}}"
+    media_folder: "/static/images/news"
+    public_folder: "/images/news"
+    fields:
+      - {label: "Системна назва файлу (ЛАТИНИЦЕЮ)", name: "url_path", widget: "string", required: true, hint: "Пишіть латиницею без пробілів (наприклад: novyna-1)"}
+      - label: "Дата публікації"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        display_format: "DD.MM.YYYY"
+        default: ""
+      - {label: "Заголовок", name: "title", widget: "string"}
+      - {label: "Лейбл (надзаголовок)", name: "label", widget: "string", required: false}
+      - label: "Галерея фотографій (можна декілька)"
+        name: "gallery"
+        widget: "list"
+        field: {name: "image", widget: "image"}
+        required: false
+      - {label: "Увімкнути повноекранний перегляд (зум)", name: "enable_zoom", widget: "boolean", default: true, required: false}
+      - {label: "Посилання при кліку на обкладинку (якщо зум вимкнено)", name: "image_link", widget: "string", required: false, hint: "Наприклад, силка на YouTube. Працює лише якщо вимкнуто зум."}
+      - {label: "Текст кнопки", name: "button_text", widget: "string", required: false, default: "Читати далі..."}
+      - {label: "Посилання для кнопки", name: "button_link", widget: "string", required: false}
+      - {label: "Текст", name: "body", widget: "markdown"}
 
   # 2. Статті
-  - name: "articles"
+  - name: "posts"
     label: "Статті"
-    files:
-      - label: "Рагнарьок"
-        name: "ragnarok"
-        file: "content/articles/ragnarok/index.md"
-        extension: "md"
-        media_folder: "/static/images/articles/ragnarok"
-        public_folder: "/images/articles/ragnarok"
+    folder: "content/posts"
+    create: true
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    slug: "{{url_path}}"
+    format: "yaml-frontmatter"
+    fields:
+      - {
+          label: "Посилання на статтю (ЛАТИНИЦЕЮ)",
+          name: "url_path",
+          widget: "string",
+          required: true,
+          hint: "Пишіть коротко, маленькими буквами і через дефіс (наприклад: prysmerk-zahodu)"
+        }
+      - {label: "ЧЕРНЕТКА (Сховати з сайту)", name: "draft", widget: "boolean", default: false, required: false}
+      - {label: "Заголовок", name: "title", widget: "string"}
+      - label: "Дата публікації"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        display_format: "DD.MM.YYYY"
+        default: ""
+      - {label: "Ім'я автора", name: "author_name", widget: "string", required: false}
+      - {label: "Посилання на автора", name: "author_link", widget: "string", required: false}
+      - {
+          label: "Тематика",
+          name: "topic",
+          widget: "select",
+          options: ["Філософія", "Історія", "Ідеологія", "Культура", "Геополітика"],
+          default: "Філософія"
+        }
+      - label: "Другорядні теми (Обери до 3-х)"
+        name: "tags"
+        widget: "select"
+        multiple: true
+        max_options: 3
+        options: ["Філософія", "Історія", "Ідеологія", "Культура", "Геополітика"]
+        required: false
+        hint: "Не обирайте ту саму тему, яка вже вказана як основна!"
+      - {label: "Обсяг", name: "size", widget: "select", options: ["Короткий", "Середній", "Довгий"], default: "Короткий"}
+      - {label: "Відображати обкладинку всередині статті?", name: "show_cover", widget: "boolean", default: true}
+      - label: "Обкладинка"
+        name: "cover"
+        widget: "object"
         fields:
-          - {label: "Заголовок", name: "title", widget: "string"}
-          - {label: "Автор", name: "author", widget: "string", required: false}
-          - {label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
-          - {label: "Обкладинка (для списку)", name: "image", widget: "image", required: false}
-          - {label: "Підзаголовок (Лейбл)", name: "subtitle", widget: "string", required: false, default: "В строю!"}
-          - {label: "Фото банера", name: "banner_image", widget: "image", required: false, media_folder: "/static/images/banners", public_folder: "/images/banners"}
-          - {label: "Текст цитати", name: "quote_text", widget: "text", required: false}
-          - {label: "Автор цитати", name: "quote_author", widget: "string", required: false}
-          - {label: "Текст", name: "body", widget: "markdown"}
-      
-      - label: "Тест"
-        name: "text"
-        file: "content/articles/text/index.md"
-        extension: "md"
-        media_folder: "/static/images/articles/text"
-        public_folder: "/images/articles/text"
-        fields:
-          - {label: "Заголовок", name: "title", widget: "string"}
-          - {label: "Автор", name: "author", widget: "string", required: false}
-          - {label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
-          - {label: "Обкладинка (для списку)", name: "image", widget: "image", required: false}
-          - {label: "Підзаголовок (Лейбл)", name: "subtitle", widget: "string", required: false, default: "В строю!"}
-          - {label: "Фото банера", name: "banner_image", widget: "image", required: false, media_folder: "/static/images/banners", public_folder: "/images/banners"}
-          - {label: "Текст цитати", name: "quote_text", widget: "text", required: false}
-          - {label: "Автор цитати", name: "quote_author", widget: "string", required: false}
-          - {label: "Текст", name: "body", widget: "markdown"}
+          - {label: "Зображення", name: "image", widget: "image", required: false}
+      - {
+          label: "Фото банера (для цитати вгорі статті)",
+          name: "banner_image",
+          widget: "image",
+          required: false,
+          media_folder: "/static/images/banners",
+          public_folder: "/images/banners"
+        }
+      - {label: "Текст цитати", name: "quote_text", widget: "text", required: false}
+      - {label: "Автор цитати", name: "quote_author", widget: "string", required: false}
+      - {label: "Текст статті", name: "body", widget: "markdown"}
 
   # 3. Банери сторінок
   - name: "pages"
     label: "Банери сторінок"
     files:
       - label: "Сторінка 'Статті'"
-        name: "articles_index"
-        file: "content/articles/_index.md"
+        name: "posts_index"
+        file: "content/posts/_index.md"
         fields:
           - {label: "Заголовок сторінки", name: "title", widget: "string"}
           - {
-              label: "Фото банера", 
-              name: "banner_image", 
+              label: "Фото банера",
+              name: "banner_image",
+              widget: "image",
+              media_folder: "/static/images/banners",
+              public_folder: "/images/banners"
+            }
+          - {
+              label: "Розтягнути постер на всю висоту блоку",
+              name: "poster_fullwidth",
+              widget: "boolean",
+              default: false,
+              hint: "Вимкнено — постер зі своїми пропорціями. Увімкнено — постер підганяється по висоті до текстового блоку."
+            }
+          - {label: "Текст цитати", name: "quote_text", widget: "text"}
+          - {label: "Автор цитати", name: "quote_author", widget: "string"}
+
+        # ДОДАЙ ЦЕЙ НОВИЙ БЛОК НИЖЧЕ:
+      - label: "Сторінка 'Приєднайся'"
+        name: "join_page"
+        file: "content/join.md"
+        fields:
+          - {label: "Заголовок сторінки", name: "title", widget: "string"}
+          - {
+              label: "Фото банера",
+              name: "banner_image",
               widget: "image",
               media_folder: "/static/images/banners",
               public_folder: "/images/banners"
             }
           - {label: "Текст цитати", name: "quote_text", widget: "text"}
           - {label: "Автор цитати", name: "quote_author", widget: "string"}
-          
+          - {label: "Постер зліва", name: "poster_image", widget: "image"}
+          - {label: "Розтягнути постер по висоті", name: "poster_fullwidth", widget: "boolean", default: false}
+          - {label: "Головний заголовок", name: "heading", widget: "string"}
+          - {label: "Вступний текст", name: "intro", widget: "text"}
+          - {label: "Критерії", name: "criteria", widget: "list", hint: "Додайте пункти списку"}
+          - {label: "Текст про співпрацю", name: "collab_text", widget: "text"}
+          - {label: "Лейбл Telegram-блоку", name: "tg_label", widget: "string"}
+          - {label: "Посилання на Telegram", name: "tg_link", widget: "string"}
+          - {label: "Текст кнопки Telegram", name: "tg_button_text", widget: "string"}
       - label: "Сторінка 'Підтримка'"
         name: "support_page"
         file: "content/support.md"
         fields:
           - {label: "Заголовок сторінки", name: "title", widget: "string"}
           - {
-              label: "Фото банера", 
-              name: "banner_image", 
+              label: "Фото банера",
+              name: "banner_image",
               widget: "image",
               media_folder: "/static/images/banners",
               public_folder: "/images/banners"

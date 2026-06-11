@@ -2,26 +2,47 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/articles/</loc>
-    <lastmod>2026-04-28T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/news/</loc>
+    <lastmod>2026-05-21T22:14:00+03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/articles/text/</loc>
-    <lastmod>2026-04-28T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/news/zryv-pidarasiv/</loc>
+    <lastmod>2026-05-21T22:14:00+03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/articles/ragnarok/</loc>
+    <loc>http://localhost:1313/posts/may-2-the-battle-for-odesa/</loc>
+    <lastmod>2026-05-20T17:42:00+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/</loc>
+    <lastmod>2026-05-20T17:42:00+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-05-20T16:25:00+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/%D1%96%D0%B4%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%8F/</loc>
+    <lastmod>2026-05-20T16:25:00+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/four-noble-ways-of-death/</loc>
+    <lastmod>2026-05-20T16:25:00+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/ragnarok/</loc>
     <lastmod>2026-04-27T19:23:00+03:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/shop/item-1/</loc>
-    <lastmod>2026-04-27T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/join/</loc>
+    <lastmod>2026-04-27T17:04:39+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/support/</loc>
+    <lastmod>2026-04-27T17:04:34+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-04-27T17:04:22+03:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/in-memory-of-aeneas/</loc>
+    <lastmod>2026-03-26T22:12:00+02:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</loc>
+    <lastmod>2026-03-22T22:08:00+02:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/categories/</loc>
   </url><url>
-    <loc>http://localhost:1313/news/in-memory-of-aeneas/</loc>
-  </url><url>
-    <loc>http://localhost:1313/news/</loc>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
-  </url><url>
-    <loc>http://localhost:1313/news/%D0%B3%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D0%BF%D0%BE%D1%80%D0%BF%D0%BE%D0%BE/</loc>
+    <loc>http://localhost:1313/articles/</loc>
   </url>
 </urlset>

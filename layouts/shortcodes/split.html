@@ -1,0 +1,12 @@
+{{ $image := .Get "image" }}
+{{ $align := .Get "align" }}
+{{ $text := .Inner | markdownify }}
+
+<div class="split-block {{ if eq $align "Справа" }}align-right{{ else }}align-left{{ end }}">
+  <div class="split-img">
+    <img src="{{ $image }}" alt="Ілюстрація">
+  </div>
+  <div class="split-text">
+    {{ $text }}
+  </div>
+</div>

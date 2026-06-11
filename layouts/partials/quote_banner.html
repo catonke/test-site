@@ -1,41 +1,53 @@
 {{ if and .Params.quote_text .Params.banner_image }}
 <style>
-  /* Контейнер банера */
   .dynamic-banner {
     position: relative;
-    width: 100%;
-    min-height: 450px; /* Висота банера */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    height: 600px;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Беремо картинку з адмінки */
-    background-image: url('{{ .Params.banner_image }}'); 
+    background-image: url('{{ .Params.banner_image }}');
     background-size: cover;
     background-position: center;
     color: #ffffff;
     text-align: center;
-    padding: 40px 20px;
-    margin-bottom: 40px;
+    margin-bottom: 0;
   }
 
-  /* Темне затемнення поверх фото, щоб білий текст добре читався */
+  /* Затемнення по центру */
   .dynamic-banner::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.6); /* 0.6 - це прозорість затемнення */
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
     z-index: 1;
   }
 
-  /* Контент поверх затемнення */
-  .banner-content {
-    position: relative;
+  /* Таємні межі зверху і знизу */
+  .dynamic-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      #000 0%,
+      transparent 30%,
+      transparent 70%,
+      #000 100%
+    );
     z-index: 2;
-    max-width: 900px;
-    width: 100%;
+    pointer-events: none;
   }
 
-  /* Верхня і нижня лінії */
+  .banner-content {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+    width: 100%;
+    padding: 40px 20px;
+  }
   .banner-divider {
     border: none;
     height: 1px;
@@ -43,31 +55,38 @@
     margin: 20px auto;
     width: 80%;
   }
-
-  /* Текст цитати */
   .quote-text {
     font-family: 'Georgia', serif;
     font-style: italic;
-    font-size: 2rem;
+    font-size: clamp(1.1rem, 4vw, 2rem);
     line-height: 1.4;
     padding: 10px 0;
   }
-
-  /* Іконка лапок */
   .quote-icon {
     font-family: 'Georgia', serif;
-    font-size: 3rem;
+    font-size: clamp(2rem, 6vw, 3rem);
     line-height: 0;
     margin: 30px 0 20px 0;
     opacity: 0.8;
   }
-
-  /* Автор */
   .quote-author {
     font-family: sans-serif;
-    font-size: 1rem;
+    font-size: clamp(0.72rem, 2.5vw, 1rem);
     text-transform: uppercase;
     letter-spacing: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .dynamic-banner {
+      height: 280px;
+    }
+    .banner-content {
+      padding: 24px 16px;
+    }
+    .banner-divider {
+      width: 90%;
+      margin: 14px auto;
+    }
   }
 </style>
 

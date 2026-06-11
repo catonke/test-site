@@ -10,7 +10,7 @@
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/categories/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.fc2d7fdfb0e2b07d7cbecc1827f64c3b26e7a2cda85ce6b54cdbb4f255d96608.css" integrity="sha256-/C1/37DisH18vswYJ/ZMOybnos2oXOa1TNu08lXZZgg=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.f9b17c551afaa768b9f27bbffe86c727849bce74e5815739f1a5dd504cf24185.css" integrity="sha256-&#43;bF8VRr6p2i58nu//obHJ4SbznTlgVc58aXdUEzyQYU=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -43,22 +43,17 @@
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/articles/" title="Статті">
+                <a href="http://localhost:1313/posts/" title="Статті">
                     <span>Статті</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/shop/" title="Магазин">
-                    <span>Магазин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/support.html" title="Підтримка">
+                <a href="http://localhost:1313/support/" title="Підтримка">
                     <span>Підтримка</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/join.html" title="Приєднайся">
+                <a href="http://localhost:1313/join/" title="Приєднайся">
                     <span>Приєднайся</span>
                 </a>
             </li>
@@ -73,70 +68,119 @@
 <ul class="terms-tags">
 </ul>
     </main>
+    <style>
+  .site-footer {
+    background-color: #000000;  
+    color: #ffffff;
+    padding: 50px 0 25px;  
+    font-family: 'Inter', sans-serif;
     
-<footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">My New Hugo Project</a></span> · 
+     
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-top: 60px;  
+  }
+  
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;  
+  }
+  
+  .footer-logo img {
+    height: 60px;  
+    width: auto;
+    display: block;
+  }
+  
+  .footer-socials {
+    display: flex;
+    gap: 24px;  
+    align-items: center;
+  }
+  
+  .footer-socials a {
+    color: #ffffff;
+    transition: color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .footer-socials a:hover {
+    color: #aaaaaa;  
+    transform: translateY(-2px);
+  }
+  
+  .footer-socials svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+  
+  .footer-bottom {
+    border-top: 1px solid #333333;  
+    padding-top: 25px;
+    text-align: center;
+  }
+  
+  .footer-bottom p {
+    margin: 0;
+    color: #888888;  
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
 
-    <span>
-        Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
-        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
-    </span>
-</footer>
-<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
-        <polyline points="17 11 12 6 7 11"></polyline>
-        <polyline points="17 18 12 13 7 18"></polyline>
-    </svg>
-</a>
-
-<script>
-    let menu = document.getElementById('menu');
-    if (menu) {
-        
-        const scrollPosition = localStorage.getItem("menu-scroll-position");
-        if (scrollPosition) {
-            menu.scrollLeft = parseInt(scrollPosition, 10);
-        }
-        
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+   
+  @media (max-width: 768px) {
+    .footer-top {
+      flex-direction: column;
+      gap: 30px;
     }
+    .footer-inner {
+      padding: 0 20px;
+    }
+  }
+</style>
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            e.preventDefault();
-            var id = this.getAttribute("href").substr(1);
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
-                    behavior: "smooth"
-                });
-            } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
-            }
-            if (id === "top") {
-                history.replaceState(null, null, " ");
-            } else {
-                history.pushState(null, null, `#${id}`);
-            }
-        });
-    });
+<footer class="site-footer">
+  <div class="footer-inner">
+    
+    <div class="footer-top">
+      <a href="/" class="footer-logo">
+        <img src="/images/logo_white.png" alt="SonnenradCvlt">
+      </a>
 
-</script>
-<script>
-    var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
-        }
-    };
+      <div class="footer-socials">
+        <a href="https://t.me/твій_канал" target="_blank" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.93 9.07c-.14.65-.53.81-1.08.5l-2.98-2.2-1.44 1.39c-.16.16-.29.29-.6.29l.21-3.03 5.51-4.98c.24-.22-.05-.34-.37-.13l-6.82 4.29-2.94-.92c-.64-.2-.65-.64.13-.95l11.48-4.42c.53-.19 1 .12.83.99z"/></svg>
+        </a>
+        <a href="https://youtube.com/..." target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+        </a>
+        <a href="https://instagram.com/..." target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.77.13 4.9.33 4.14.62c-.79.3-1.46.73-2.12 1.39-.66.66-1.09 1.33-1.39 2.12-.29.76-.49 1.63-.55 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.55 2.91.3.79.73 1.46 1.39 2.12.66.66 1.33 1.09 2.12 1.39.76.29 1.63.49 2.91.55 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.55.79-.3 1.46-.73 2.12-1.39.66-.66 1.09-1.33 1.39-2.12.29-.76.49-1.63.55-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.55-2.91-.3-.79-.73-1.46-1.39-2.12-.66-.66-1.33-1.09-2.12-1.39-.76-.29-1.63-.49-2.91-.55C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm5.8-9.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+        </a>
+      </div>
+    </div>
 
-</script>
-</body>
+    <div class="footer-bottom">
+      <p>© SonnenradCvlt2026 | Все права строго защищены!</p>
+    </div>
+
+  </div>
+</footer></body>
 
 </html>

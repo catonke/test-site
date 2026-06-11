@@ -8,39 +8,28 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   .main-container {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: 0 120px;
-  box-sizing: border-box;
-}
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0 120px;
+    box-sizing: border-box;
+  }
 
   .hero-banner {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  height: 700px;
-  
-  /* Додаємо фонове зображення */
-  background-image: url('/images/picsart_25-10-06_15-34-53-401.png'); /* Вкажи правильну назву свого файлу */
-  background-size: cover; /* Робить так, щоб фото заповнило весь блок без деформації */
-  background-position: center; /* Відцентровує зображення */
-  background-repeat: no-repeat; /* Забороняє дублювання картинки */
-  background-color: #222; /* Заглушка, поки вантажиться фото */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-bottom: 64px;
+    margin-top: 0px;
+    display: block;
+    position: relative;
+  }
 
-  margin-bottom: 64px;
-  margin-top: 0px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Inter', sans-serif;
-  color: #fff; /* Змінив колір тексту на білий, щоб його було видно на фото */
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  
-  /* Додатково: затемнення, щоб текст краще читався (за бажанням) */
-  /* box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.4); */
-}
+  .hero-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 
   .split-entry {
     display: flex;
@@ -59,37 +48,40 @@
     position: relative;
     min-width: 0;
     overflow: hidden;
+    pointer-events: auto;
   }
 
-  /* Фото завжди заповнює блок повністю */
-  .entry-visual img {
+  .newsSwiper {
     width: 100%;
-    height: 100%;
-    min-height: 300px;
-    object-fit: cover;
-    display: block;
   }
-
-  /* Swiper теж на повну висоту */
-  .mySwiper {
-    width: 100%;
-    height: 100%;
-    min-height: 300px;
-  }
-  .mySwiper .swiper-slide {
+  .newsSwiper .swiper-slide {
     height: auto;
   }
-  .mySwiper .swiper-slide img {
+
+  .blur-wrapper {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    position: relative;
+    overflow: hidden;
+    cursor: inherit;
+  }
+
+  .entry-visual .blur-wrapper img.front-img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    pointer-events: none !important;
+    cursor: inherit !important;
+  }
+
+  .swiper-slide a,
+  .swiper-slide div {
+    pointer-events: auto;
   }
 
   .swiper-button-next,
   .swiper-button-prev {
     color: #fff;
-    background: rgba(0,0,0,0.25);
+    background: rgba(0,0,0,0.4);
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -98,7 +90,7 @@
   .swiper-button-next::after,
   .swiper-button-prev::after { font-size: 14px; font-weight: 700; }
 
-  .mySwiper .swiper-pagination { bottom: 12px; }
+  .newsSwiper .swiper-pagination { bottom: 12px; }
   .swiper-pagination-bullet { background: #fff; opacity: 0.6; }
   .swiper-pagination-bullet-active { opacity: 1; }
 
@@ -153,95 +145,228 @@
   .read-more-link:hover { opacity: 0.5; }
 
   @media (max-width: 860px) {
-    .main-container { padding: 0 20px; }
+    .main-container { padding: 0 16px; }
     .split-entry {
       flex-direction: column;
-      gap: 24px;
-      margin-bottom: 56px;
-      padding-bottom: 56px;
+      gap: 20px;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
     }
-    .entry-text h2 { font-size: 2.2rem; }
-    .entry-visual img,
-    .mySwiper { min-height: 220px; }
+    .entry-visual {
+      width: 100%;
+      flex: none;
+    }
+    .entry-text {
+      width: 100%;
+      flex: none;
+      padding-top: 0;
+    }
+    .entry-text h2 { font-size: 1.8rem; }
+  }
+
+  /* ── Animations ── */
+
+  /* Hero fade-in + slide down */
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-banner {
+    animation: heroReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Scroll-reveal for each news block */
+  .split-entry {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.1s ease,
+                transform 1.1s ease;
+  }
+  .split-entry.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Image subtle zoom on hover */
+  .blur-wrapper {
+    overflow: hidden;
+  }
+  .blur-wrapper img.front-img {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .blur-wrapper:hover img.front-img {
+    transform: scale(1.03);
+  }
+
+  /* Read-more link underline grow */
+  .read-more-link {
+    position: relative;
+    border-bottom: none !important;
+  }
+  .read-more-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: #000;
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .read-more-link:hover::after {
+    transform: scaleX(0.4);
+    transform-origin: left;
+  }
+
+  /* Divider line draw animation */
+  @keyframes lineGrow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  .split-entry.visible {
+    border-bottom-color: #e0e0e0;
+  }
+  .split-entry {
+    border-bottom-color: transparent;
+    transition: opacity 1.1s ease,
+                transform 1.1s ease,
+                border-bottom-color 0.8s ease 0.6s;
   }
 </style>
 
-<div class="hero-banner"></div>
+<div class="hero-banner">
+  <img src="/images/sonnerad.jpg" alt="Головний банер">
+</div>
 
 <div class="main-container">
 
-  {{ range first 1 (where .Site.RegularPages "Section" "articles") }}
+  {{ range first 10 (where .Site.RegularPages "Section" "news").ByDate.Reverse }}
   <div class="split-entry">
     <div class="entry-visual">
-      <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
-          
-          {{/* 1. ВИПРАВЛЯЄМО ЛОГІКУ КАРТИНКИ ЗЛІВА */}}
-          {{ $res := .Resources.GetMatch .Params.image }}
-          {{ if $res }}
-            <div class="swiper-slide"><img src="{{ $res.RelPermalink }}" alt="{{ .Title }}"></div>
-          {{ else if .Params.image }}
-            <div class="swiper-slide"><img src="{{ .Params.image | relURL }}" alt="{{ .Title }}"></div>
-          {{ else }}
-            <div class="swiper-slide"><img src="https://via.placeholder.com/800x600?text=No+Image" alt=""></div>
-          {{ end }}
 
+      {{ $postID := .File.UniqueID }}
+      {{ $zoom := .Params.enable_zoom }}
+      {{ $customLink := .Params.image_link }}
+
+      {{ $images := .Params.gallery }}
+      {{ if not $images }}
+        {{ if .Params.image }}{{ $images = slice .Params.image }}{{ end }}
+      {{ end }}
+
+      {{ if $images }}
+        {{ if gt (len $images) 1 }}
+          <div class="swiper newsSwiper">
+            <div class="swiper-wrapper">
+              {{ range $images }}
+                <div class="swiper-slide">
+                  {{ if $zoom }}
+                    <a data-fslightbox="gallery-{{ $postID }}" href="{{ . | relURL }}" style="display:block;width:100%;height:100%;cursor:pointer;">
+                  {{ else if $customLink }}
+                    <a href="{{ $customLink }}" target="_blank" style="display:block;width:100%;height:100%;cursor:pointer;">
+                  {{ else }}
+                    <div style="display:block;width:100%;height:100%;cursor:default;">
+                  {{ end }}
+                      <div class="blur-wrapper">
+                        
+                        <img src="{{ . | relURL }}" class="front-img" alt="News Photo">
+                      </div>
+                  {{ if or $zoom $customLink }}
+                    </a>
+                  {{ else }}
+                    </div>
+                  {{ end }}
+                </div>
+              {{ end }}
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+          </div>
+        {{ else }}
+          {{ range $images }}
+            {{ if $zoom }}
+              <a data-fslightbox="gallery-{{ $postID }}" href="{{ . | relURL }}" style="display:block;width:100%;height:100%;cursor:pointer;">
+            {{ else if $customLink }}
+              <a href="{{ $customLink }}" target="_blank" style="display:block;width:100%;height:100%;cursor:pointer;">
+            {{ else }}
+              <div style="display:block;width:100%;height:100%;cursor:default;">
+            {{ end }}
+                <div class="blur-wrapper">
+                  
+                  <img src="{{ . | relURL }}" class="front-img" alt="News Photo">
+                </div>
+            {{ if or $zoom $customLink }}
+              </a>
+            {{ else }}
+              </div>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ else }}
+        <div class="blur-wrapper">
+          <img src="https://via.placeholder.com/800x600?text={{ .Title }}" alt="{{ .Title }}" class="front-img">
         </div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-pagination"></div>
-      </div>
+      {{ end }}
+
     </div>
-    
+
     <div class="entry-text">
       <h2>{{ .Title }}</h2>
-      <div class="label">
-        {{ if .Params.author }}
-          {{ .Params.author }}
-        {{ else }}
-          SonnenradCvlt
+
+      <div class="label" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        {{ if .Params.label }}
+          <span>{{ .Params.label }}</span>
+        {{ end }}
+        {{ if .Date }}
+          <span style="color:#a0a0a0;font-weight:400;letter-spacing:normal;text-transform:none;">
+            {{ .Date.Format "02.01.2006" }}
+          </span>
         {{ end }}
       </div>
-      
-      {{/* 2. ВИПРАВЛЯЄМО ТЕКСТ СПРАВА (додаємо plainify) */}}
-      <p>{{ .Summary | plainify | truncate 350 }}</p>
-      
-      <a href="{{ .RelPermalink }}" class="read-more-link">Читати далі...</a>
-    </div>
-  </div>
-  {{ end }}
 
-  {{ range first 2 (where .Site.RegularPages "Section" "news") }}
-  <div class="split-entry">
-    <div class="entry-visual">
-      {{ if .Params.image }}
-        <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}">
-      {{ else }}
-        <img src="https://via.placeholder.com/800x600?text={{ .Title }}" alt="{{ .Title }}">
-      {{ end }}
-    </div>
-    <div class="entry-text">
-      <h2>{{ .Title }}</h2>
-      <div class="label">{{ if .Params.label }}{{ .Params.label }}{{ else }}Оновлення{{ end }}</div>
       {{ .Content }}
+
+      {{ if .Params.button_link }}
+        <a href="{{ .Params.button_link }}" class="read-more-link" target="_blank" rel="noopener noreferrer" style="margin-top:15px;display:inline-block;">
+          {{ .Params.button_text | default "Читати далі..." }}
+        </a>
+      {{ end }}
     </div>
   </div>
   {{ end }}
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fslightbox/3.4.1/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-  new Swiper(".mySwiper", {
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev"
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true
-    },
-    loop: true
+  document.querySelectorAll('.newsSwiper').forEach(function(swiperEl) {
+    new Swiper(swiperEl, {
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'),
+        prevEl: swiperEl.querySelector('.swiper-button-prev')
+      },
+      pagination: {
+        el: swiperEl.querySelector('.swiper-pagination'),
+        clickable: true
+      },
+      loop: true,
+      simulateTouch: false
+    });
   });
+
+  // Scroll-reveal
+  var entries = document.querySelectorAll('.split-entry');
+  var observer = new IntersectionObserver(function(items) {
+    items.forEach(function(item) {
+      if (item.isIntersecting) {
+        item.target.classList.add('visible');
+        observer.unobserve(item.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  entries.forEach(function(el) { observer.observe(el); });
 </script>
 {{ end }}

@@ -7,5 +7,41 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <script>
+  CMS.registerEditorComponent({
+    id: "split-block",
+    label: "Блок: Фото + Текст",
+    fields: [
+      {name: "image", label: "Фото", widget: "image"},
+      {
+        name: "align", 
+        label: "Розташування фото", 
+        widget: "select", 
+        options: ["Зліва", "Справа"], 
+        default: "Зліва"
+      },
+      {name: "text", label: "Текст", widget: "markdown"}
+    ],
+    // Регулярка для розуміння шорткоду в Markdown
+    pattern: /^{{< split image="(.*?)" align="(.*?)" >}}\n([\s\S]*?)\n{{< \/split >}}$/m,
+    fromBlock: function(match) {
+      return {
+        image: match[1],
+        align: match[2],
+        text: match[3]
+      };
+    },
+    toBlock: function(obj) {
+      return `{{< split image="${obj.image || ''}" align="${obj.align || 'Зліва'}" >}}\n${obj.text || ''}\n{{< /split >}}`;
+    },
+    toPreview: function(obj) {
+      return `<div style="padding: 15px; border: 2px dashed #777; margin: 10px 0;">
+                <strong>Блок "Фото + Текст"</strong> (Фото: <b>${obj.align}</b>)<br>
+                <em>${obj.text ? obj.text.substring(0, 100) + '...' : 'Тут буде ваш текст...'}</em>
+              </div>`;
+    }
+  });
+</script>
 </body>
 </html>

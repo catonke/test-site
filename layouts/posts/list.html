@@ -1,0 +1,319 @@
+{{ define "main" }}
+
+<div class="full-width-wrapper">
+  {{ partial "quote_banner.html" . }}
+</div>
+
+<style>
+  .full-width-wrapper {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .posts-container {
+    width: 90vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -45vw;
+    margin-right: -45vw;
+    padding: 0 30px;
+  }
+
+  /* ── Search bar ── */
+  .tools-bar {
+    max-width: 1200px;
+    margin: 30px auto 50px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #eaeaea;
+    padding-top: 30px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background-color: #f9f9f9;
+    border: 2px solid #ddd;
+    border-radius: 30px;
+    padding: 12px 24px;
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s ease;
+  }
+  .search-box:focus-within {
+    border-color: #900000;
+    background-color: #ffffff;
+    box-shadow: 0 5px 20px rgba(144, 0, 0, 0.18);
+  }
+  .search-box svg { color: #888; margin-right: 12px; transition: color 0.3s ease; }
+  .search-box:focus-within svg { color: #900000; }
+  #searchInput {
+    border: none; background: transparent; outline: none;
+    font-size: 1.1rem; width: 100%; color: #222;
+  }
+
+  /* ── Grid ── */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 60px;
+    align-items: stretch;
+  }
+
+  /* ── Card ── */
+  .post-card {
+    position: relative;
+    background: linear-gradient(145deg, #a00000 0%, #6b0000 100%);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(100, 0, 0, 0.25);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Scroll-reveal початковий стан */
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .post-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease,
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .post-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 50px rgba(100, 0, 0, 0.45),
+                0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Блискуча лінія зверху при hover */
+  .post-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition: left 0.5s ease;
+    z-index: 3;
+  }
+  .post-card:hover::before { left: 100%; }
+
+  /* ── Image ── */
+  .card-img-wrapper {
+    display: block;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-img-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(80, 0, 0, 0.7) 100%);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .post-card:hover .card-img-wrapper::after { opacity: 1; }
+
+  .card-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .post-card:hover .card-img { transform: scale(1.05); }
+
+  /* ── Text area ── */
+  .card-body {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.15) 100%);
+    backdrop-filter: blur(0px);
+  }
+
+  .card-author {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+    font-family: 'Georgia', serif;
+    line-height: 1.25;
+    margin: 0 0 auto 0;
+    color: #fff;
+  }
+  .card-title a {
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .card-title a:hover { opacity: 0.8; }
+
+  .card-footer {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 14px;
+  }
+
+  .read-btn {
+    color: rgba(255,255,255,0.85);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s, gap 0.2s;
+  }
+  .read-btn:hover { color: #fff; gap: 10px; }
+
+  .card-date {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CTA ── */
+  .cta-section { text-align: center; margin: 60px 0; }
+  .cta-button {
+    display: inline-block;
+    background-color: #cc0000;
+    color: #ffffff;
+    padding: 18px 40px;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(200,0,0,0.3);
+  }
+  .cta-button:hover {
+    background-color: #a00000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,0,0,0.45);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1200px) { .posts-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 800px)  { .posts-grid { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 600px)  { .posts-container { padding: 0 16px; } }
+</style>
+
+<div class="posts-container">
+
+  <div class="tools-bar">
+    <div class="search-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" placeholder="Пошук матеріалів..." id="searchInput">
+    </div>
+  </div>
+
+  <div class="posts-grid">
+    {{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") 12 }}
+    {{ range $paginator.Pages }}
+    <article class="post-card">
+
+      {{- $coverSrc := "https://via.placeholder.com/800x600/111/fff?text=SONNENRADCVLT" -}}
+      {{- if .Params.cover.image -}}
+        {{- $img := .Resources.GetMatch .Params.cover.image -}}
+        {{- if $img -}}
+          {{- $coverSrc = $img.RelPermalink -}}
+        {{- else -}}
+          {{- $coverSrc = .Params.cover.image | absURL -}}
+        {{- end -}}
+      {{- else if .Params.image -}}
+        {{- $img := .Resources.GetMatch .Params.image -}}
+        {{- if $img -}}
+          {{- $coverSrc = $img.RelPermalink -}}
+        {{- else -}}
+          {{- $coverSrc = .Params.image | relURL -}}
+        {{- end -}}
+      {{- end -}}
+
+      <a href="{{ .RelPermalink }}" class="card-img-wrapper">
+        <img src="{{ $coverSrc }}" alt="{{ .Title }}" class="card-img">
+      </a>
+
+      <div class="card-body">
+        {{ if .Params.author_name }}
+          <div class="card-author">{{ .Params.author_name }}</div>
+        {{ end }}
+        <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <div class="card-footer">
+          <a href="{{ .RelPermalink }}" class="read-btn">Читати &rarr;</a>
+          {{ if .Date }}<span class="card-date">{{ .Date.Format "02.01.2006" }}</span>{{ end }}
+        </div>
+      </div>
+
+    </article>
+    {{ end }}
+  </div>
+
+  <div class="cta-section">
+    <a href="https://t.me/ваш_бот" target="_blank" class="cta-button">Запропонувати свій пост</a>
+  </div>
+
+  {{ template "_internal/pagination.html" . }}
+
+</div>
+
+<script>
+  // Пошук
+  document.addEventListener("DOMContentLoaded", function() {
+    const searchInput = document.getElementById("searchInput");
+    const posts = document.querySelectorAll(".post-card");
+
+    searchInput.addEventListener("input", function(e) {
+      const term = e.target.value.toLowerCase();
+      posts.forEach(function(post) {
+        const title = post.querySelector(".card-title").textContent.toLowerCase();
+        post.style.display = title.includes(term) ? "flex" : "none";
+      });
+    });
+  });
+
+  // Scroll-reveal зі stagger
+  var cards = document.querySelectorAll('.post-card');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var index = Array.from(cards).indexOf(entry.target);
+        setTimeout(function() {
+          entry.target.classList.add('visible');
+        }, index * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  cards.forEach(function(card) { observer.observe(card); });
+</script>
+{{ end }}

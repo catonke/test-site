@@ -1,0 +1,123 @@
+{{ define "main" }}
+
+{{ partial "quote_banner.html" . }}
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* Подключаем твой кастомный шрифт */
+  @font-face {
+    font-family: 'AmazDooMRight';
+    src: url('/fonts/AmazDooMRight.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  .support-page-container {
+    max-width: 800px;
+    margin: 80px auto 120px;
+    padding: 0 40px;
+  }
+
+  .support-title {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    text-align: center;
+    color: #000;
+    margin-bottom: 70px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+
+  .wallet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .wallet-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wallet-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .wallet-address {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #000;
+    background-color: #f7f7f7;
+    padding: 18px 24px;
+    border-left: 4px solid #000;
+    word-break: break-all;
+    user-select: all; 
+    -webkit-user-select: all;
+    transition: background 0.2s ease;
+  }
+
+  .wallet-address:hover {
+    background-color: #ececec;
+  }
+
+  /* Стили для нового текстового логотипа */
+  .support-text-logo {
+    margin-top: 100px;
+    text-align: center;
+    font-family: 'AmazDooMRight', sans-serif; /* Применяем шрифт */
+    font-size: clamp(3rem, 6vw, 4.5rem); /* Делаем текст крупным и адаптивным */
+    color: #000;
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .support-page-container { padding: 0 20px; margin: 50px auto 80px; }
+    .wallet-address { font-size: 1.1rem; padding: 16px; }
+  }
+</style>
+
+<div class="support-page-container">
+  <h1 class="support-title">Support us / Підтримати нас</h1>
+
+  <div class="wallet-list">
+    <div class="wallet-item">
+      <div class="wallet-label">USDT (TRC20)</div>
+      <div class="wallet-address">TKEwaLqTsAggBQdea4WWJjfwy92kKd7cyK</div>
+    </div>
+
+    <div class="wallet-item">
+      <div class="wallet-label">USDT (ERC20)</div>
+      <div class="wallet-address">0xfCDCAA911A5C8046Ba306C283043233be08F8b08</div>
+    </div>
+
+    <div class="wallet-item">
+      <div class="wallet-label">ETH</div>
+      <div class="wallet-address">0xfCDCAA911A5C8046Ba306C283043233be08F8b08</div>
+    </div>
+
+    <div class="wallet-item">
+      <div class="wallet-label">BTC</div>
+      <div class="wallet-address">bc1qkgeaddxrzxaejr7mtfvj5kmaj8d0rkkk7a22xd</div>
+    </div>
+
+    <div class="wallet-item">
+      <div class="wallet-label">Монобанк</div>
+      <div class="wallet-address">4874 1000 2168 4280</div>
+    </div>
+  </div>
+
+  <div class="support-text-logo">
+    SONNENRADCVLT 2026
+  </div>
+</div>
+{{ end }}

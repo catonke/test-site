@@ -13,28 +13,22 @@ buildFuture = true
     weight = 10
 
   [[menu.main]]
-    identifier = "articles"
+    identifier = "posts"
     name = "Статті"
-    url = "/articles/"
+    url = "/posts/"
     weight = 20
 
-  [[menu.main]]
-    identifier = "shop"
-    name = "Магазин"
-    url = "/shop/"
-    weight = 30
+    [[menu.main]]
+    identifier = "join"
+    name = "Приєднайся"
+    url = "/join/"
+    weight = 50
 
   [[menu.main]]
     identifier = "support"
     name = "Підтримка"
-    url = "/support.html"
+    url = "/support/"
     weight = 40
-
-  [[menu.main]]
-    identifier = "join"
-    name = "Приєднайся"
-    url = "/join.html"
-    weight = 50
 
 [params]
   # Встановлюємо світлу тему за замовчуванням
@@ -43,3 +37,5 @@ buildFuture = true
   disableThemeToggle = true
   [params.label]
     text = "SonnenradCvlt" # Змінюємо тут (це і є текст зліва у меню)
+[markup.goldmark.renderer]
+  unsafe = true

@@ -10,7 +10,7 @@
 <meta name="description" content="Слово Рагнарьок (Ragnarøk) в скандинавській традиції не просто означає кінець світу — воно є символом того, що навіть боги, навіть наймогутніші, не вічні. Цей мотив, зафіксований у «Старшій Едді» та «Молодшій Едді», відлунює в усій європейській традиції. На відміну від близькосхідних релігій, де «спочатку було слово» , міф проголошує «спочатку було діло». Для воїнів Півночі ці оповіді були не страшилками, а правдою: вони жили з усвідомленням того, що настане день, коли небо розколеться, земля затремтить, і боги вийдуть на останню битву.">
 <meta name="author" content="«Штурмунг», «Іоанн»">
 <link rel="canonical" href="http://localhost:1313/articles/ragnarok/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.fc2d7fdfb0e2b07d7cbecc1827f64c3b26e7a2cda85ce6b54cdbb4f255d96608.css" integrity="sha256-/C1/37DisH18vswYJ/ZMOybnos2oXOa1TNu08lXZZgg=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.49ad1e5c28f68cb446963a75a339d327b235c9724eacdd8e173249e54a1a1595.css" integrity="sha256-Sa0eXCj2jLRGljp1oznTJ7I1yXJOrN2OFzJJ5UoaFZU=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -73,8 +73,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; padding: 0; }
 
-   
-  .article-hero {
+  .post-hero {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
@@ -82,7 +81,7 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: #222;  
+    background-color: #222;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -91,8 +90,7 @@
     margin-top: 0;
   }
 
-   
-  .article-hero::before {
+  .post-hero::before {
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -125,31 +123,29 @@
     font-style: normal;
   }
 
-   
-  .article-container {
-    width: 100vw;  
+  .post-container {
+    width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
     padding: 0 20px 80px 20px;
     display: flex;
     flex-direction: column;
-    align-items: center;  
+    align-items: center;
   }
 
-  .article-header {
+  .post-header {
     width: 100%;
-    max-width: 1000px;  
+    max-width: 1000px;
     text-align: center;
     margin-bottom: 48px;
   }
 
-   
-  .article-content {
+  .post-content {
     width: 100%;
     max-width: 1000px;
   }
 
-  .article-header h1 {
+  .post-header h1 {
     font-family: 'EB Garamond', Georgia, serif;
     font-size: clamp(2.5rem, 4vw, 3.8rem);
     font-weight: 400;
@@ -158,23 +154,50 @@
     margin: 0 0 16px 0;
   }
 
-  .article-meta {
+  .post-meta {
     font-family: 'Inter', sans-serif;
     font-size: 0.85rem;
     color: #777;
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin-bottom: 8px;
   }
 
-   
-  .article-content {
+  .post-author {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  .post-author a {
+    color: #900000;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .post-cover {
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+
+  .post-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .post-content {
     font-family: 'Inter', sans-serif;
     font-size: 1.1rem;
     line-height: 1.8;
     color: #222;
   }
 
-  .article-content h2 {
+  .post-content h2 {
     font-family: 'EB Garamond', Georgia, serif;
     font-size: 2.2rem;
     margin-top: 48px;
@@ -182,11 +205,9 @@
     font-weight: 400;
   }
 
-  .article-content p {
-    margin-bottom: 24px;
-  }
+  .post-content p { margin-bottom: 24px; }
 
-  .article-content img {
+  .post-content img {
     max-width: 100%;
     height: auto;
     display: block;
@@ -194,12 +215,14 @@
   }
 
   @media (max-width: 768px) {
-    .article-hero { height: 320px; }
+    .post-hero { height: 320px; }
+    .post-header h1 { font-size: 1.8rem; }
+    .post-content { font-size: 0.95rem; }
   }
 </style>
 
 
-<div class="article-hero" style="background-image: url('/images/banners/%d0%b0%d1%82%d0%be%d0%bc%d0%b2%d0%b0%d1%84%d1%84%d0%b5%d0%bd.webp');">
+<div class="post-hero" style="background-image: url('/images/banners/%d0%b0%d1%82%d0%be%d0%bc%d0%b2%d0%b0%d1%84%d1%84%d0%b5%d0%bd.webp');">
   <div class="quote-container">
     <blockquote>«цитата»</blockquote>
     <cite>— Цитат</cite>
@@ -207,16 +230,17 @@
 </div>
 
 
-<article class="article-container">
-  <header class="article-header">
+<article class="post-container">
+  <header class="post-header">
     <h1>Рагнарьок: апокаліпсис чи цикл життя і смерті?</h1>
-    <div class="article-meta">
-      Автор: «Штурмунг», «Іоанн» • 
-      27.04.2026
-    </div>
-  </header>
 
-  <div class="article-content">
+    <div class="post-meta">
+      27.04.2026
+      
+    </div>
+
+    
+  </header><div class="post-content">
     <p>Слово Рагнарьок (Ragnarøk) в скандинавській традиції не просто означає кінець світу — воно є символом того, що навіть боги, навіть наймогутніші, не вічні. Цей мотив, зафіксований у «Старшій Едді» та «Молодшій Едді», відлунює в усій європейській традиції. На відміну від близькосхідних релігій, де «спочатку було слово» , міф проголошує «спочатку було діло». Для воїнів Півночі ці оповіді були не страшилками, а правдою: вони жили з усвідомленням того, що настане день, коли небо розколеться, земля затремтить, і боги вийдуть на останню битву.</p>
 <p>Передвісники цього кінця чітко описані. Насамперед — це Фімбулвінтер, «Велика зима», що триватиме три роки поспіль без літа. Сонце й місяць буде поглинуто вовками Сколлем і Хаті, а світ зануриться в морок і холод. Люди почнуть боротися один проти одного, брат убиватиме брата, і суспільство розсиплеться. Те, що було міцним, перетвориться на руїну. Це початок кінця, і жодна сила не здатна його відвернути.</p>
 <p><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Chernobil_rabbis.jpg"></p>

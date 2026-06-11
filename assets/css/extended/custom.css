@@ -1,14 +1,145 @@
+/* ========================================= */
+/* ЗАГАЛЬНІ НАЛАШТУВАННЯ ДЛЯ ВСЬОГО САЙТУ    */
+/* ========================================= */
+body {
+    /* Збільшуємо загальний шрифт для всього сайту (текст статей тощо) */
+    font-size: 17px !important; 
+}
+
 /* Робимо верхнє меню фіксованим */
 .header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #ffffff; /* Жорстко задаємо білий фон, щоб контент не просвічувався */
-    border-bottom: 1px solid #eaeaea; /* Додаємо легку лінію знизу для відділення від контенту */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03); /* Легка тінь для глибини */
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
 }
 
-/* Трохи зменшуємо відступ зверху на головній сторінці, бо меню тепер завжди там */
+/* Правильно розсуваємо меню по краях екрана без мінусових відступів */
+.header-nav {
+    max-width: 95% !important; 
+    margin: 0 auto !important; 
+    padding: 0 20px !important; 
+    justify-content: space-between !important; 
+}
+
+/* Трохи зменшуємо відступ зверху на головній сторінці */
 .main {
     padding-top: 0px;
+}
+
+/* Підключаємо шрифт */
+@font-face {
+    font-family: 'AmazDooMRight';
+    src: url('/fonts/AmazDooMRight.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Логотип на ПК */
+.logo a, 
+.logo span {
+    font-family: 'AmazDooMRight', sans-serif !important; 
+    font-size: 55px !important;       
+    font-weight: 500 !important;      
+    letter-spacing: 1.5px !important; 
+    text-transform: none !important;  
+    color: #000000 !important;        
+}
+
+/* Скидаємо мінусовий відступ для меню */
+.nav {
+    margin-right: 0 !important;    
+}
+
+/* Шрифт вкладок меню на ПК */
+.menu a {
+    font-size: 17px !important;
+}
+
+
+/* ========================================= */
+/* АДАПТАЦІЯ ДЛЯ ТЕЛЕФОНІВ (менше 768px)     */
+/* ========================================= */
+@media screen and (max-width: 768px) {
+    
+    /* Шапка в колонку */
+    .header-nav {
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding-bottom: 10px !important; 
+        padding-top: 10px !important;
+    }
+
+    /* Налаштовуємо блок логотипа */
+    .logo {
+        margin-bottom: 2px !important; 
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important; 
+    }
+
+    /* НАЗВА КОМПАНІЇ (ЛОГОТИП) НА ТЕЛЕФОНІ */
+    .logo a, 
+    .logo span {
+        line-height: 1.0 !important; 
+
+        /* 🔴 1. ТУТ ЗМІНЮВАТИ РОЗМІР НАЗВИ КОМПАНІЇ НА ТЕЛЕФОНІ */
+        font-size: 50px !important; 
+    }
+
+    /* Жорстко вписуємо вкладки меню в один рядок */
+    .header-nav #menu {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important; 
+        gap: 6px !important;          
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Вбиваємо зайві відступи для списку */
+    .header-nav #menu li {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+
+    /* ВКЛАДКИ МЕНЮ (Головна, Статті...) НА ТЕЛЕФОНІ */
+    .header-nav #menu a, 
+    .header-nav #menu a span {
+        display: inline-block !important;
+        padding: 5px 3px !important; 
+        margin: 0 !important;
+        white-space: nowrap !important; 
+        line-height: 1.2 !important;
+
+        /* 🔴 2. ТУТ ЗМІНЮВАТИ РОЗМІР ВКЛАДОК МЕНЮ НА ТЕЛЕФОНІ */
+        font-size: 14px !important; /* Було 13px, зробив трохи більшим */
+    }
+
+    /* Відключаємо "прилипання" шапки ТІЛЬКИ на сторінках статей (де немає класу .list) */
+    body:not(.list) .header {
+        position: relative !important;
+    }
+}
+
+/* Підключення шрифту */
+@font-face {
+    font-family: 'Stengazeta-Regular';
+    src: url('/fonts/Stengazeta-Regular_5.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Застосовуємо до основних блоків, а не до всього підряд */
+body, h1, h2, h3, h4, h5, h6, p, a, span, li {
+    font-family: 'Stengazeta-Regular', sans-serif;
 }
